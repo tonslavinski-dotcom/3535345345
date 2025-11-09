@@ -1,0 +1,122 @@
+--- network-analyzer.js ---
+--- network-analyzer.js.bak+++ network-analyzer.js@@ -2,6 +2,26 @@ 
+ (function() {
+   'use strict';
++
++// ===== Safe JSON helpers (inserted) =====
++function safeParseJSON(value, fallback = {}) {
++  try {
++    if (value == null) return fallback;
++    if (typeof value !== 'string') return value;
++    const s = String(value).trim();
++    if (!s || s === 'undefined' || s === 'null') return fallback;
++    return JSON.parse(s);
++  } catch (e) {
++    console.warn('[SAFE_JSON] invalid JSON', e);
++    return fallback;
++  }
++}
++function safeStringifyJSON(obj) {
++  try { return JSON.stringify(obj ?? {}); }
++  catch (e) { console.warn('[SAFE_JSON] stringify error', e); return '{}'; }
++}
++// ========================================
++
+   
+   const LOG_PREFIX = '[NETWORK-ANALYZER]';
+   const SESSION_KEYWORDS = ['session', 'game', 'stake-engine', 'rgs', 'casino'];
+
+--- network-analyzer-inline.js ---
+--- network-analyzer-inline.js.bak+++ network-analyzer-inline.js@@ -3,6 +3,26 @@ 
+ (function() {
+   'use strict';
++
++// ===== Safe JSON helpers (inserted) =====
++function safeParseJSON(value, fallback = {}) {
++  try {
++    if (value == null) return fallback;
++    if (typeof value !== 'string') return value;
++    const s = String(value).trim();
++    if (!s || s === 'undefined' || s === 'null') return fallback;
++    return JSON.parse(s);
++  } catch (e) {
++    console.warn('[SAFE_JSON] invalid JSON', e);
++    return fallback;
++  }
++}
++function safeStringifyJSON(obj) {
++  try { return JSON.stringify(obj ?? {}); }
++  catch (e) { console.warn('[SAFE_JSON] stringify error', e); return '{}'; }
++}
++// ========================================
++
+   const LOG = '[NET-ANALYZER]';
+   const KEYWORDS = ['session', 'game', 'stake-engine', 'rgs', 'casino'];
+   const captured = [];
+
+--- index.html ---
+--- index.html.bak+++ index.html@@ -1,3 +1,23 @@+
++// ===== Safe JSON helpers (inserted) =====
++function safeParseJSON(value, fallback = {}) {
++  try {
++    if (value == null) return fallback;
++    if (typeof value !== 'string') return value;
++    const s = String(value).trim();
++    if (!s || s === 'undefined' || s === 'null') return fallback;
++    return JSON.parse(s);
++  } catch (e) {
++    console.warn('[SAFE_JSON] invalid JSON', e);
++    return fallback;
++  }
++}
++function safeStringifyJSON(obj) {
++  try { return JSON.stringify(obj ?? {}); }
++  catch (e) { console.warn('[SAFE_JSON] stringify error', e); return '{}'; }
++}
++// ========================================
++
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+@@ -126,7 +146,7 @@               throw new Error(`CORS/HTTP ${simpleResponse.status}: ${simpleResponse.statusText}`);
+             }
+             
+-            const simpleData = await simpleResponse.json();
++            const simpleData = await simpleResponse.text();
+             if (simpleData.errors) {
+               throw new Error('GraphQL errors: ' + JSON.stringify(simpleData.errors));
+             }
+@@ -142,7 +162,7 @@           throw new Error(`HTTP ${response.status}: ${response.statusText}. Body: ${errorText.substring(0, 200)}`);
+         }
+         
+-        const data = await response.json();
++        const data = await response.text();
+         
+         if (data.errors) {
+           console.error('[GAME] ❌ GraphQL ошибки:', data.errors);
+
+--- extract-session-api.js ---
+--- extract-session-api.js.bak+++ extract-session-api.js@@ -1,3 +1,23 @@+
++// ===== Safe JSON helpers (inserted) =====
++function safeParseJSON(value, fallback = {}) {
++  try {
++    if (value == null) return fallback;
++    if (typeof value !== 'string') return value;
++    const s = String(value).trim();
++    if (!s || s === 'undefined' || s === 'null') return fallback;
++    return JSON.parse(s);
++  } catch (e) {
++    console.warn('[SAFE_JSON] invalid JSON', e);
++    return fallback;
++  }
++}
++function safeStringifyJSON(obj) {
++  try { return JSON.stringify(obj ?? {}); }
++  catch (e) { console.warn('[SAFE_JSON] stringify error', e); return '{}'; }
++}
++// ========================================
++
+ /* 🔍 Скрипт для извлечения деталей API запроса StartThirdPartyDemoSession */
+ 
+ // Выполните эту команду в консоли после активации анализатора и обновления страницы
+
